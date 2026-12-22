@@ -1,0 +1,8 @@
+node_modules/
+.next/
+out/
+.env*
+*.tsbuildinfo
+next-env.d.ts
+public/api/config.php
+mya-config.php
