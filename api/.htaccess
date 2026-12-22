@@ -1,0 +1,13 @@
+# API del sistema (PHP + MySQL). Solo se publican index.php e instalar.php;
+# el resto (código interno, esquema SQL, configuración) queda bloqueado.
+Options -Indexes
+<IfModule mod_rewrite.c>
+  RewriteEngine Off
+</IfModule>
+<FilesMatch ".*">
+  Require all denied
+</FilesMatch>
+<FilesMatch "^(index|instalar)\.php$">
+  Require all granted
+</FilesMatch>
+DirectoryIndex index.php
