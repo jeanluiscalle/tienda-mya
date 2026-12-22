@@ -1,6 +1,8 @@
 # Sistema Tienda M&A (sitio estático exportado por Next.js)
 Options -Indexes
 DirectoryIndex index.html
+# La carpeta del repositorio nunca se sirve
+RedirectMatch 404 "/\.git"
 
 <IfModule mod_rewrite.c>
   RewriteEngine On
