@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { api, mensajeDe } from '@/lib/api'
 import type { DatosSesion } from '@/lib/dominio'
@@ -9,6 +9,8 @@ export default function Login() {
   const router = useRouter()
   const [error, setError] = useState('')
   const [ocupado, setOcupado] = useState(false)
+  // Con la sesión abierta (o en la demostración) no hace falta volver a ingresar.
+  useEffect(() => { api<DatosSesion>('sesion').then((s) => { if (s.usuario) router.replace('/panel/') }).catch(() => null) }, [router])
   return (
     <main className="login">
       <form onSubmit={async (e) => {

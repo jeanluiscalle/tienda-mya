@@ -23,8 +23,15 @@ function publico(array $u): array
     return ['id' => $u['id'], 'nombre' => $u['nombre'], 'email' => $u['email'], 'rol' => $u['rol'], 'activo' => (int) $u['activo']];
 }
 
+/** La demostración está abierta a cualquiera: estos cambios afectarían a todos los que la visitan. */
+function noEnDemo(): void
+{
+    if (config()['demo']) throw new ErrorApi('En la demostración esto no se puede cambiar. En tu sistema sí podrás.', 403);
+}
+
 function a_sesion(array $d): array
 {
+    if (config()['demo']) abrirDemo();
     $u = yo();
     return ['usuario' => $u ? publico($u) : null, 'negocio' => $u ? q('SELECT nombre, ruc, telefono, direccion, mensaje FROM negocio WHERE id = 1')->fetch() : null, 'hoy' => hoy(), 'demo' => (bool) config()['demo']];
 }
@@ -58,6 +65,7 @@ function a_salir(array $d): bool
 function a_clave_cambiar(array $d): bool
 {
     $u = requiere();
+    noEnDemo();
     if (demasiadosIntentos('clave:' . $u['id'], 8, 15)) throw new ErrorApi('Demasiados intentos. Espera 15 minutos.', 429);
     if (!password_verify(is_string($d['actual'] ?? null) ? $d['actual'] : '', $u['clave'])) {
         anotarIntento('clave:' . $u['id']);
@@ -78,6 +86,7 @@ function a_usuarios(array $d): array
 function a_usuario_guardar(array $d): bool
 {
     $yo = requiere('admin');
+    noEnDemo();
     $id = t($d, 'id', 36);
     $nombre = t($d, 'nombre', 120);
     if (mb_strlen($nombre) < 2) throw new ErrorApi('Escribe el nombre.');
@@ -99,6 +108,7 @@ function a_usuario_guardar(array $d): bool
 function a_negocio_guardar(array $d): bool
 {
     requiere('admin');
+    noEnDemo();
     $nombre = t($d, 'nombre', 160);
     if ($nombre === '') throw new ErrorApi('Escribe el nombre del negocio.');
     actualizar('negocio', '1', ['nombre' => $nombre, 'ruc' => t($d, 'ruc', 20), 'telefono' => t($d, 'telefono', 60), 'direccion' => t($d, 'direccion'), 'mensaje' => t($d, 'mensaje')]);

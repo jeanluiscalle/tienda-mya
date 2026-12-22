@@ -27,7 +27,9 @@ MYA_CONFIG=/ruta/mya_prueba.php php pruebas/api.php   # la base debe terminar en
 4. Poner una `instalar_clave` temporal, abrir `/api/instalar.php`, crear el administrador y volver a dejarla vacía.
 
 ## Demostración
-`herramientas/demo.php` BORRA los datos y carga ejemplos. Solo corre con `'demo' => true`.
+Con `'demo' => true` en la configuración, el sistema abre sin pedir contraseña, muestra datos de ejemplo y los restablece cada día.
+Los datos del negocio y las personas no se pueden cambiar. `herramientas/demo.php` hace lo mismo desde la consola.
+**Nunca actives `demo` en una base con datos reales: los borra.**
 Para uso real: crear una base nueva y vacía, y dejar `'demo' => false`.
 
 ## Ramas

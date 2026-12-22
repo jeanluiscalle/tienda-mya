@@ -7,6 +7,7 @@ require __DIR__ . '/_nucleo.php';
 require __DIR__ . '/_cuentas.php';
 require __DIR__ . '/_tienda.php';
 require __DIR__ . '/_reportes.php';
+require __DIR__ . '/_demo.php';
 
 header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store');
@@ -18,7 +19,7 @@ const ACCIONES = [
     'productos', 'producto_guardar', 'producto_archivar', 'movimientos', 'movimiento_crear',
     'ventas', 'venta', 'venta_crear', 'venta_anular',
     'clientes', 'cliente_guardar', 'cliente_archivar', 'cliente_compras',
-    'gastos', 'gasto_guardar', 'gasto_eliminar', 'resumen', 'reporte',
+    'gastos', 'gasto_guardar', 'gasto_eliminar', 'resumen', 'reporte', 'demo_restablecer',
 ];
 
 try {

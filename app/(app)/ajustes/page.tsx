@@ -7,7 +7,7 @@ import { api } from '@/lib/api'
 import { ROLES, type Usuario } from '@/lib/dominio'
 
 export default function Ajustes() {
-  const { negocio, yo, recargar: recargarSesion } = useSesion()
+  const { negocio, yo, demo, recargar: recargarSesion } = useSesion()
   const { datos, error, recargar } = useDatos<Usuario[]>('usuarios')
   const [form, setForm] = useState<Usuario | 'nuevo' | null>(null)
   const [vuelta, setVuelta] = useState(0)
@@ -30,11 +30,11 @@ export default function Ajustes() {
           <tr key={x.id}><td data-l="Nombre">{x.nombre}</td><td data-l="Correo">{x.email}</td><td data-l="Acceso">{x.activo ? ROLES[x.rol] : 'Sin acceso'}</td><td className="acc"><button className="lnk" onClick={() => setForm(x)}>Editar</button></td></tr>
         ))}</tbody></table>}
       </section>
-      <section className="bloque"><h2>Tu contraseña</h2>
+      {!demo && <section className="bloque"><h2>Tu contraseña</h2>
         <Formulario key={vuelta} boton="Cambiar contraseña" alEnviar={async (d) => { await api('clave_cambiar', Object.fromEntries(d)); setVuelta((v) => v + 1); avisar('Contraseña cambiada') }}>
           <Campo etiqueta="Contraseña actual"><input name="actual" type="password" autoComplete="current-password" required /></Campo><Campo etiqueta="Contraseña nueva" ayuda="Mínimo 8 caracteres"><input name="nueva" type="password" autoComplete="new-password" minLength={8} required /></Campo>
         </Formulario>
-      </section>
+      </section>}
       {form && (
         <Dialogo titulo={u ? 'Editar persona' : 'Agregar persona'} alCerrar={() => setForm(null)}>
           <Formulario boton="Guardar persona" alCancelar={() => setForm(null)} alEnviar={async (d) => { await api('usuario_guardar', { id: u?.id ?? '', ...Object.fromEntries(d), activo: !u || u.id === yo.id || d.get('activo') === 'on' }); setForm(null); recargar(); avisar('Persona guardada') }}>

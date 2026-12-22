@@ -6,6 +6,7 @@ import { usePathname } from 'next/navigation'
 import { DE_VENDEDOR, useSesion } from '@/components/Sesion'
 import { Icono } from '@/components/Iconos'
 import { ROLES } from '@/lib/dominio'
+import { api, mensajeDe } from '@/lib/api'
 
 const VISTAS = [
   ['/panel/', 'Resumen general', 'panel'], ['/vender/', 'Vender', 'vender'], ['/ventas/', 'Ventas e ingresos', 'ventas'], ['/gastos/', 'Gastos', 'gastos'],
@@ -17,6 +18,11 @@ export const Marco = ({ children }: { children: ReactNode }) => {
   const { yo, esAdmin, negocio, demo, salir } = useSesion()
   const ruta = usePathname()
   const [abierto, setAbierto] = useState(false)
+  const [demoEstado, setDemoEstado] = useState('')
+  const restablecer = async () => {
+    setDemoEstado('Restableciendo…')
+    try { await api('demo_restablecer'); location.reload() } catch (e) { setDemoEstado(mensajeDe(e)) }
+  }
   useEffect(() => { setAbierto(false) }, [ruta])
   useEffect(() => {
     if (!abierto) return
@@ -42,11 +48,11 @@ export const Marco = ({ children }: { children: ReactNode }) => {
         </nav>
         <div className="menu-p">
           <p><b>{yo.nombre}</b><small>{ROLES[yo.rol]}</small></p>
-          <button className="ib" onClick={salir} aria-label="Cerrar sesión" title="Cerrar sesión"><Icono de="salir" /></button>
+          {!demo && <button className="ib" onClick={salir} aria-label="Cerrar sesión" title="Cerrar sesión"><Icono de="salir" /></button>}
         </div>
       </aside>
       <main>
-        {demo && <p className="demo">Demostración: los productos, clientes y ventas son datos de ejemplo.</p>}
+        {demo && <p className="demo" role="status">Demostración con datos de ejemplo. Prueba lo que quieras, sin escribir datos reales: se restablece cada día. {demoEstado ? <b>{demoEstado}</b> : <button className="lnk" onClick={restablecer}>Restablecer ahora</button>}</p>}
         {children}
       </main>
     </div>
