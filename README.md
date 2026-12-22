@@ -29,3 +29,7 @@ MYA_CONFIG=/ruta/mya_prueba.php php pruebas/api.php   # la base debe terminar en
 ## Demostración
 `herramientas/demo.php` BORRA los datos y carga ejemplos. Solo corre con `'demo' => true`.
 Para uso real: crear una base nueva y vacía, y dejar `'demo' => false`.
+
+## Ramas
+- `main`: código fuente.
+- `publicado`: contenido de `out/`. Hostinger lo publica en tiendamya.stcperu.com con cada push.
